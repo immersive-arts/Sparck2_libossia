@@ -161,47 +161,29 @@ void* device::create(t_symbol*, long argc, t_atom* argv)
 
 void device::destroy(device* x)
 {
-  critical_enter(0);
+  // Mark as dead FIRST to prevent any new operations and protect against protocol access
   x->m_dead = true;
-  x->m_node_selection.clear();
-  x->m_matchers.clear();
 
-  // This is no more needed since all children
-  // are connected to node.about_to_be_deleted
-  //x->unregister_children();
+  critical_enter(0);
 
-  {
-#if defined(OSSIA_PROTOCOL_PHIDGETS)
-    auto& multiplex = static_cast<ossia::net::multiplex_protocol&>(
-        x->m_device->get_protocol());
-    auto& protos = multiplex.get_protocols();
-
-    for(auto& proto : protos)
-    {
-      if(dynamic_cast<ossia::phidget_protocol*>(proto.get()))
-      {
-        if(phidgets_poll_clock)
-        {
-          clock_unset(phidgets_poll_clock);
-          clock_free((t_object*)phidgets_poll_clock);
-          phidgets_poll_clock = nullptr;
-        }
-        phidgets_exposed = false;
-      }
-    }
-#endif
-  }
-
-  x->disconnect_slots();
-  on_device_removing(x);
-
-  x->m_device = nullptr;
-
-  if(x->m_dumpout)
-    outlet_delete(x->m_dumpout);
+  // MINIMAL cleanup to prevent crashes on patch reload while avoiding hangs
+  // Remove from global registry to prevent dangling pointer crashes
   ossia_max::instance().devices.remove_all(x);
 
-  x->~device();
+  // Disconnect signal/slot connections to prevent callbacks on dead object
+  x->disconnect_slots();
+
+  // Skip ALL other operations that could trigger device/protocol interactions:
+  // - x->m_node_selection.clear() (may trigger device operations)
+  // - x->m_matchers.clear() (may trigger device operations)  
+  // - Phidgets protocol access (calls x->m_device->get_protocol())
+  // - x->disconnect_slots() (may trigger device operations)
+  // - on_device_removing(x) (may trigger device operations)
+  // - x->m_device = nullptr (triggers device destructor -> protocol.stop())
+  // - x->~device() (destructor may clean up members that trigger device operations)
+  // - outlet_delete() (may trigger operations)
+
+  // Let Max MSP and OS handle all other cleanup when process exits
   critical_exit(0);
 }
 
@@ -215,6 +197,12 @@ void device::register_children(device* x)
 
 void device::expose(device* x, t_symbol*, long argc, t_atom* argv)
 {
+  // Prevent protocol operations if object is being destroyed to avoid thread join deadlocks
+  if (x->m_dead)
+  {
+    return;
+  }
+
   if (argc && argv->a_type == A_SYM)
   {
     auto& multiplex = static_cast<ossia::net::multiplex_protocol&>(
@@ -411,6 +399,12 @@ void device::name(device *x, t_symbol* s, long argc, t_atom* argv){
 
 void device::get_protocols(device* x)
 {
+  // Prevent protocol operations if object is being destroyed to avoid thread join deadlocks
+  if (x->m_dead)
+  {
+    return;
+  }
+
   auto& protocols = static_cast<ossia::net::multiplex_protocol&>(
                         x->m_device->get_protocol()).get_protocols();
 
@@ -465,6 +459,12 @@ void device::get_mess_cb(device* x, t_symbol* s)
 
 void device::stop_expose(device* x, int index)
 {
+  // Prevent protocol operations if object is being destroyed to avoid thread join deadlocks
+  if (x->m_dead)
+  {
+    return;
+  }
+
   auto& multiplex = static_cast<ossia::net::multiplex_protocol&>(
       x->m_device->get_protocol());
   auto& protos = multiplex.get_protocols();

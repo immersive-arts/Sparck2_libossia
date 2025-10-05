@@ -12,6 +12,10 @@ Nano::Signal<void(device_base*)> device_base::on_device_removing{};
 
 void device_base::on_parameter_created_callback(const ossia::net::parameter_base& param)
 {
+  // Prevent callback operations if object is being destroyed to avoid use-after-free crashes
+  if (m_dead)
+    return;
+    
   auto& node = param.get_node();
   std::string addr = ossia::net::address_string_from_node(node);
   t_atom a[2];
@@ -22,6 +26,10 @@ void device_base::on_parameter_created_callback(const ossia::net::parameter_base
 
 void device_base::on_unhandled_message_callback(const std::string addr, const ossia::value& val)
 {
+  // Prevent callback operations if object is being destroyed to avoid use-after-free crashes
+  if (m_dead)
+    return;
+    
   std::vector<t_atom> va;
   t_atom a;
   A_SETSYM(&a, gensym(addr.c_str()));
@@ -34,6 +42,10 @@ void device_base::on_unhandled_message_callback(const std::string addr, const os
 
 void device_base::on_parameter_deleted_callback(const ossia::net::parameter_base& param)
 {
+  // Prevent callback operations if object is being destroyed to avoid use-after-free crashes
+  if (m_dead)
+    return;
+    
   auto& node = param.get_node();
   std::string addr = ossia::net::address_string_from_node(node);
   t_atom a[2];
@@ -86,6 +98,10 @@ void device_base::on_node_renamed_callback(
     ossia::net::node_base& node,
     const std::string& old_name)
 {
+  // Prevent callback operations if object is being destroyed to avoid use-after-free crashes
+  if (m_dead)
+    return;
+    
   auto name = node.get_name();
   std::string addr = ossia::net::address_string_from_node(node);
   std::string old_addr = addr.substr(0, addr.size()-name.size()) + old_name;
@@ -98,6 +114,10 @@ void device_base::on_node_renamed_callback(
 
 void device_base::on_node_created_callback(ossia::net::node_base& node)
 {
+  // Prevent callback operations if object is being destroyed to avoid use-after-free crashes
+  if (m_dead)
+    return;
+    
   std::string addr = ossia::net::address_string_from_node(node);
   t_atom a[2];
   A_SETSYM(a, gensym("created"));
@@ -107,6 +127,10 @@ void device_base::on_node_created_callback(ossia::net::node_base& node)
 
 void device_base::on_node_removing_callback(ossia::net::node_base& node)
 {
+  // Prevent callback operations if object is being destroyed to avoid use-after-free crashes
+  if (m_dead)
+    return;
+    
   std::string addr = ossia::net::address_string_from_node(node);
   t_atom a[2];
   A_SETSYM(a, gensym("removed"));

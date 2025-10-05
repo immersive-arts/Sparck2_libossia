@@ -435,6 +435,12 @@ void client::unregister_children()
 
 void client::update(client* x)
 {
+  // Prevent protocol operations if object is being destroyed to avoid thread join deadlocks
+  if (x->m_dead)
+  {
+    return;
+  }
+
   if (x->m_device)
   {
     x->m_device->get_protocol().update(*x->m_device);
