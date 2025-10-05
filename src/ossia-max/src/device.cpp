@@ -170,8 +170,13 @@ void device::destroy(device* x)
   // Remove from global registry to prevent dangling pointer crashes
   ossia_max::instance().devices.remove_all(x);
 
-  // Disconnect signal/slot connections to prevent callbacks on dead object
-  x->disconnect_slots();
+  // Disconnect only the specific callbacks that cause crashes during destruction
+  // Keep OSC-related callbacks active (like on_unhandled_message) for continued functionality
+  if (x->m_device)
+  {
+    // Disconnect parameter deletion callback to prevent use-after-free crashes
+    x->m_device->on_parameter_removing.disconnect<&ossia::max::device_base::on_parameter_deleted_callback>(x);
+  }
 
   // Skip ALL other operations that could trigger device/protocol interactions:
   // - x->m_node_selection.clear() (may trigger device operations)

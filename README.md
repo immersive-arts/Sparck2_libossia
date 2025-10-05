@@ -5,6 +5,10 @@ This is a fork of libossia for the sole purpose to create a version of ossia tha
 
 This fork is based on V1.2.4, since all the following official releases of libossia were unable to fix the breaking changes that were introduced and broke the way sparck was using the library.
 
+## TODO
+
+- [ ] Receiving OSC messages is broken.
+
 ##### Building libossia for SPARCK on OSX
 
 After cloning run the following commands from the terminal:
