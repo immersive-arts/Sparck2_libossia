@@ -3,10 +3,10 @@
 
 using namespace ossia::max;
 
-extern "C" void ossia_ossia_setup()
+extern "C" void sparck_ossia_setup()
 {
   t_class* c = class_new(
-      "ossia", (method)ossia_object::create, (method)ossia_object::destroy,
+      "sparck", (method)ossia_object::create, (method)ossia_object::destroy,
       (long)sizeof(ossia::max::ossia_object), 0L, A_GIMME, 0);
 
   device::class_setup(c);

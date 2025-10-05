@@ -22,13 +22,13 @@ t_symbol* monitor::s_created = gensym("created");
 t_symbol* monitor::s_removing = gensym("removing");
 t_symbol* monitor::s_renamed = gensym("renamed");
 
-extern "C" void ossia_monitor_setup()
+extern "C" void sparck_monitor_setup()
 {
   auto& ossia_library = ossia_max::instance();
 
   // instantiate the ossia.monitor class
   ossia_library.ossia_monitor_class = class_new(
-      "ossia.monitor", (method)ossia_monitor_new, (method)monitor::free,
+      "sparck.monitor", (method)sparck_monitor_new, (method)monitor::free,
       (long)sizeof(monitor), 0L, A_GIMME, 0);
 
   auto& c = ossia_library.ossia_monitor_class;
@@ -51,7 +51,7 @@ extern "C" void ossia_monitor_setup()
   class_register(CLASS_BOX, ossia_library.ossia_monitor_class);
 }
 
-extern "C" void* ossia_monitor_new(t_symbol*, long argc, t_atom* argv)
+extern "C" void* sparck_monitor_new(t_symbol*, long argc, t_atom* argv)
 {
   auto x = make_ossia<monitor>(argc, argv);
   x->m_dumpout = outlet_new(x, NULL);

@@ -20,13 +20,13 @@ t_symbol* search::s_size = gensym("size");
 t_symbol* search::s_result = gensym("result");
 t_symbol* search::s_open = gensym("open");
 
-extern "C" void ossia_search_setup()
+extern "C" void sparck_search_setup()
 {
   auto& ossia_library = ossia_max::instance();
 
   // instantiate the ossia.search class
   ossia_library.ossia_search_class = class_new(
-      "ossia.search", (method)ossia_search_new, (method)search::free,
+      "sparck.search", (method)sparck_search_new, (method)search::free,
       (long)sizeof(search), 0L, A_GIMME, 0);
 
   auto& c = ossia_library.ossia_search_class;
@@ -48,7 +48,7 @@ extern "C" void ossia_search_setup()
   class_register(CLASS_BOX, ossia_library.ossia_search_class);
 }
 
-extern "C" void* ossia_search_new(t_symbol*, long argc, t_atom* argv)
+extern "C" void* sparck_search_new(t_symbol*, long argc, t_atom* argv)
 {
   auto x = make_ossia<search>(argc, argv);
   x->m_dumpout = outlet_new(x, NULL);

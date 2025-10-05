@@ -69,11 +69,11 @@ ossia_max::ossia_max():
   s_browse_clock = clock_new(this, (method) ossia_max::discover_network_devices);
   clock_delay(ossia_max::s_browse_clock, 100.);
 
-  ossia_patcher_listener_class = class_new("ossia.patcher_listener", (method)patcher_listener_new, (method)patcher_listener_free, sizeof(t_object), 0L, A_CANT, 0);
+  ossia_patcher_listener_class = class_new("sparck.patcher_listener", (method)patcher_listener_new, (method)patcher_listener_free, sizeof(t_object), 0L, A_CANT, 0);
   class_addmethod(ossia_patcher_listener_class, (method)patcher_listener_notify,			"notify", 0);
   class_register(CLASS_NOBOX, ossia_patcher_listener_class);
 
-  m_patcher_listener = (t_object*) object_new(CLASS_NOBOX, gensym("ossia.patcher_listener"), nullptr);
+  m_patcher_listener = (t_object*) object_new(CLASS_NOBOX, gensym("sparck.patcher_listener"), nullptr);
 
   post("OSSIA library for Max is loaded");
   post("build SHA : %s", ossia::get_commit_sha().c_str());
@@ -208,9 +208,9 @@ namespace max
 std::vector<object_base*> find_children_to_register(
     t_object* caller, t_object* root_patcher, t_symbol* search_symbol, bool search_dev)
 {
-  t_symbol* subclassname = search_symbol == gensym("ossia.model")
-                               ? gensym("ossia.parameter")
-                               : gensym("ossia.remote");
+  t_symbol* subclassname = search_symbol == gensym("sparck.model")
+                               ? gensym("sparck.parameter")
+                               : gensym("sparck.remote");
 
   std::vector<object_base*> found;
   bool found_view = false;
@@ -238,15 +238,15 @@ std::vector<object_base*> find_children_to_register(
       }
 
       // if we're looking for ossia.view but found a model, remind it
-      if ( search_symbol == gensym("ossia.model")
-              && curr_classname == gensym("ossia.view") )
+      if ( search_symbol == gensym("sparck.model")
+              && curr_classname == gensym("sparck.view") )
       found_view = true;
 
       // if there is a client or device in the current patcher
       // return only that object
       if ( search_dev
-           && ( curr_classname == gensym("ossia.device")
-             || curr_classname == gensym("ossia.client") ))
+           && ( curr_classname == gensym("sparck.device")
+             || curr_classname == gensym("sparck.client") ))
       {
         // ignore dying object
         if (!object->m_dead)
@@ -304,7 +304,7 @@ std::vector<object_base*> find_children_to_register(
       {
         t_symbol* current = object_attr_getsym(next_box, _sym_maxclass);
         if (current == subclassname
-            || ( !found_view && current == gensym("ossia.remote") ) )
+            || ( !found_view && current == gensym("sparck.remote") ) )
         {
 
           // the object itself shouln't be stored

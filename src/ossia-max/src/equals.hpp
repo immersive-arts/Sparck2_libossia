@@ -29,7 +29,7 @@ typedef struct equals {
 
 extern "C"
 {
-  void*	ossia_equals_new(t_symbol *s, long argc, t_atom *argv);
+  void*	sparck_equals_new(t_symbol *s, long argc, t_atom *argv);
 }
 
 } // namespace max

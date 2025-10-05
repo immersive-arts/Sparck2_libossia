@@ -47,5 +47,5 @@ struct search : object_base, search_filter
 #pragma mark ossia_search class declaration
 
 extern "C" {
-void* ossia_search_new(t_symbol* s, long argc, t_atom* argv);
+void* sparck_search_new(t_symbol* s, long argc, t_atom* argv);
 }

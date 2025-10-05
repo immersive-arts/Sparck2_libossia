@@ -39,5 +39,5 @@ struct fuzzysearch : search_filter
 #pragma mark ossia_fuzzysearch class declaration
 
 extern "C" {
-void* ossia_fuzzysearch_new(t_symbol* s, long argc, t_atom* argv);
+void* sparck_fuzzysearch_new(t_symbol* s, long argc, t_atom* argv);
 }

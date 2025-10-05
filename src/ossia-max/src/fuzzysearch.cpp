@@ -12,13 +12,13 @@ static t_symbol* s_sym_global = gensym("Global");
 static t_symbol* s_sym_absolute = gensym("Absolute");
 static t_symbol* s_sym_relative = gensym("Relative");
 
-extern "C" void ossia_fuzzysearch_setup()
+extern "C" void sparck_fuzzysearch_setup()
 {
   auto& ossia_library = ossia_max::instance();
 
   // instantiate the ossia.fuzzysearch class
   ossia_library.ossia_fuzzysearch_class = class_new(
-      "ossia.fuzzysearch", (method)ossia_fuzzysearch_new, (method)fuzzysearch::free,
+      "sparck.fuzzysearch", (method)sparck_fuzzysearch_new, (method)fuzzysearch::free,
       (long)sizeof(fuzzysearch), 0L, A_GIMME, 0);
 
   auto& c = ossia_library.ossia_fuzzysearch_class;
@@ -41,7 +41,7 @@ extern "C" void ossia_fuzzysearch_setup()
   class_register(CLASS_BOX, ossia_library.ossia_fuzzysearch_class);
 }
 
-extern "C" void* ossia_fuzzysearch_new(t_symbol* s, long argc, t_atom* argv)
+extern "C" void* sparck_fuzzysearch_new(t_symbol* s, long argc, t_atom* argv)
 {
   auto x = make_ossia<fuzzysearch>(argc, argv);
   x->m_scope = s_sym_global;

@@ -64,5 +64,5 @@ struct monitor : object_base, search_filter
 #pragma mark ossia_monitor class declaration
 
 extern "C" {
-void* ossia_monitor_new(t_symbol* s, long argc, t_atom* argv);
+void* sparck_monitor_new(t_symbol* s, long argc, t_atom* argv);
 }

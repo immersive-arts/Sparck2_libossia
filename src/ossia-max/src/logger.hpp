@@ -48,5 +48,5 @@ struct logger
 #pragma mark ossia_logger class declaration
 
 extern "C" {
-void* ossia_logger_new(t_symbol* s, long argc, t_atom* argv);
+void* sparck_logger_new(t_symbol* s, long argc, t_atom* argv);
 }

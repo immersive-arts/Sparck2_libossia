@@ -19,13 +19,13 @@ t_symbol* explorer::s_explore = gensym("explore");
 t_symbol* explorer::s_size = gensym("size");
 t_symbol* explorer::s_namespace = gensym("namespace");
 
-extern "C" void ossia_explorer_setup()
+extern "C" void sparck_explorer_setup()
 {
   auto& ossia_library = ossia_max::instance();
 
   // instantiate the ossia.explorer class
   ossia_library.ossia_explorer_class = class_new(
-      "ossia.explorer", (method)ossia_explorer_new, (method)explorer::free,
+      "sparck.explorer", (method)sparck_explorer_new, (method)explorer::free,
       (long)sizeof(explorer), 0L, A_GIMME, 0);
 
   auto& c = ossia_library.ossia_explorer_class;
@@ -48,7 +48,7 @@ extern "C" void ossia_explorer_setup()
   class_register(CLASS_BOX, ossia_library.ossia_explorer_class);
 }
 
-extern "C" void* ossia_explorer_new(t_symbol*, long argc, t_atom* argv)
+extern "C" void* sparck_explorer_new(t_symbol*, long argc, t_atom* argv)
 {
   auto x = make_ossia<explorer>(argc, argv);
   x->m_otype = object_class::explorer;

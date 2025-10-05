@@ -8,9 +8,9 @@
 
 using namespace ossia::max;
 
-extern "C" void ossia_attribute_setup()
+extern "C" void sparck_attribute_setup()
 {
-  auto c = class_new( "ossia.attribute",
+  auto c = class_new( "sparck.attribute",
       (method)attribute::create,
       (method)attribute::destroy,
       (long)sizeof(attribute), 0L,

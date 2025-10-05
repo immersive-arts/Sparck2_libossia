@@ -36,5 +36,5 @@ struct oassert
 } // namespace ossia
 
 extern "C" {
-  void* ossia_assert_create(t_symbol* s, long argc, t_atom* argv);
+  void* sparck_assert_create(t_symbol* s, long argc, t_atom* argv);
 }

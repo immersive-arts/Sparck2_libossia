@@ -14,12 +14,12 @@ using namespace ossia::max;
 #pragma mark -
 #pragma mark ossia_model class methods
 
-extern "C" void ossia_model_setup()
+extern "C" void sparck_model_setup()
 {
   auto& ossia_library = ossia_max::instance();
 
   t_class* c = class_new(
-      "ossia.model", (method)model::create, (method)model::destroy,
+      "sparck.model", (method)model::create, (method)model::destroy,
       (long)sizeof(ossia::max::model), 0L, A_GIMME, 0);
 
   node_base::class_setup(c);

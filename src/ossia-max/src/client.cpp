@@ -28,13 +28,13 @@ using namespace ossia::max;
 #pragma mark -
 #pragma mark ossia_client class methods
 
-extern "C" void ossia_client_setup()
+extern "C" void sparck_client_setup()
 {
   auto& ossia_library = ossia_max::instance();
 
-  // instantiate the ossia.client class
+  // instantiate the sparck.client class
   t_class* c = class_new(
-      "ossia.client", (method)client::create, (method)client::destroy,
+      "sparck.client", (method)client::create, (method)client::destroy,
       (short)sizeof(client), 0L, A_GIMME, 0);
 
   device_base::class_setup(c);
@@ -416,7 +416,7 @@ void client::get_devices(client* x)
 void client::unregister_children()
 {
   std::vector<object_base*> children_view = find_children_to_register(
-      &m_object, m_patcher, gensym("ossia.view"));
+      &m_object, m_patcher, gensym("sparck.view"));
 
   for (auto child : children_view)
   {

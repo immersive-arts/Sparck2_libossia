@@ -13,13 +13,13 @@ using namespace ossia::max;
 #pragma mark -
 #pragma mark ossia_remote class methods
 
-extern "C" void ossia_remote_setup()
+extern "C" void sparck_remote_setup()
 {
   auto& ossia_library = ossia_max::instance();
 
   // instantiate the ossia.remote class
   t_class* c = class_new(
-      "ossia.remote", (method)remote::create, (method)remote::destroy,
+      "sparck.remote", (method)remote::create, (method)remote::destroy,
       (short)sizeof(remote), 0L, A_GIMME, 0);
 
   if (c)

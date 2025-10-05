@@ -11,13 +11,13 @@
 
 using namespace ossia::max;
 
-extern "C" void ossia_equals_setup()
+extern "C" void sparck_equals_setup()
 {
   auto& ossia_library = ossia_max::instance();
 
-  // instantiate the ossia.logger class
-  t_class* c = class_new("ossia.equals",
-                         (method)ossia_equals_new,
+  // instantiate the sparck.equals class
+  t_class* c = class_new("sparck.equals",
+                         (method)sparck_equals_new,
                          (method)equals::free,
                          sizeof(equals),
                          (method)NULL, A_GIMME, 0);
@@ -32,7 +32,7 @@ extern "C" void ossia_equals_setup()
   ossia_library.ossia_equals_class = c;
 }
 
-extern "C" void* ossia_equals_new(t_symbol *s, long argc, t_atom *argv)
+extern "C" void* sparck_equals_new(t_symbol *s, long argc, t_atom *argv)
 {
   equals	*x = (equals*)object_alloc(ossia_max::instance().ossia_equals_class);
 

@@ -34,22 +34,22 @@
 
 extern "C"
 {
-    OSSIA_MAX_EXPORT void ossia_router_setup();
-    OSSIA_MAX_EXPORT void ossia_attribute_setup();
-    OSSIA_MAX_EXPORT void ossia_client_setup();
-    OSSIA_MAX_EXPORT void ossia_device_setup();
-    OSSIA_MAX_EXPORT void ossia_logger_setup();
-    OSSIA_MAX_EXPORT void ossia_model_setup();
-    OSSIA_MAX_EXPORT void ossia_parameter_setup();
-    OSSIA_MAX_EXPORT void ossia_remote_setup();
-    OSSIA_MAX_EXPORT void ossia_view_setup();
-    OSSIA_MAX_EXPORT void ossia_ossia_setup();
-    OSSIA_MAX_EXPORT void ossia_explorer_setup();
-    OSSIA_MAX_EXPORT void ossia_search_setup();
-    OSSIA_MAX_EXPORT void ossia_monitor_setup();
-    OSSIA_MAX_EXPORT void ossia_fuzzysearch_setup();
-    OSSIA_MAX_EXPORT void ossia_assert_setup();
-    OSSIA_MAX_EXPORT void ossia_equals_setup();
+    OSSIA_MAX_EXPORT void sparck_router_setup();
+    OSSIA_MAX_EXPORT void sparck_attribute_setup();
+    OSSIA_MAX_EXPORT void sparck_client_setup();
+    OSSIA_MAX_EXPORT void sparck_device_setup();
+    OSSIA_MAX_EXPORT void sparck_logger_setup();
+    OSSIA_MAX_EXPORT void sparck_model_setup();
+    OSSIA_MAX_EXPORT void sparck_parameter_setup();
+    OSSIA_MAX_EXPORT void sparck_remote_setup();
+    OSSIA_MAX_EXPORT void sparck_view_setup();
+    OSSIA_MAX_EXPORT void sparck_ossia_setup();
+    OSSIA_MAX_EXPORT void sparck_explorer_setup();
+    OSSIA_MAX_EXPORT void sparck_search_setup();
+    OSSIA_MAX_EXPORT void sparck_monitor_setup();
+    OSSIA_MAX_EXPORT void sparck_fuzzysearch_setup();
+    OSSIA_MAX_EXPORT void sparck_assert_setup();
+    OSSIA_MAX_EXPORT void sparck_equals_setup();
 }
 
 namespace ossia

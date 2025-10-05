@@ -137,22 +137,22 @@ endfunction()
 
 # Shim externals to allow objects to be found by Max search box
 set(OSSIA_EXT_LIST
-    ossia.attribute
-    ossia.parameter
-    ossia.model
-    ossia.view
-    ossia.remote
-    ossia.device
-    ossia.client
-    ossia.logger
-    ossia.ossia
-    ossia.explorer
-    ossia.router
-    ossia.fuzzysearch
-    ossia.search
-    ossia.monitor
-    ossia.assert
-    ossia.equals
+    sparck.attribute
+    sparck.parameter
+    sparck.model
+    sparck.view
+    sparck.remote
+    sparck.device
+    sparck.client
+    sparck.logger
+    sparck.ossia
+    sparck.explorer
+    sparck.router
+    sparck.fuzzysearch
+    sparck.search
+    sparck.monitor
+    sparck.assert
+    sparck.equals
 )
 set(OSSIA_MAX_SYMBOLS "")
 foreach(ossiaExt ${OSSIA_EXT_LIST})
@@ -180,9 +180,9 @@ if(APPLE AND CMAKE_BUILD_TYPE MATCHES Release)
   get_property(FLODSF TARGET ossia-max PROPERTY LINK_FLAGS)
 endif()
 
-set_target_properties(ossia.ossia PROPERTIES OUTPUT_NAME "ossia")
+set_target_properties(sparck.ossia PROPERTIES OUTPUT_NAME "sparck")
 
-set(OSSIA_MAX_INSTALL_FOLDER "ossia-max-package/ossia" CACHE STRING "Max Package Install folder")
+set(OSSIA_MAX_INSTALL_FOLDER "sparck-max-package/sparck" CACHE STRING "Max Package Install folder")
 
 install(
     DIRECTORY

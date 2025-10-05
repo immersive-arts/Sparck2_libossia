@@ -3,13 +3,13 @@
 
 using namespace ossia::max;
 
-extern "C" void ossia_assert_setup()
+extern "C" void sparck_assert_setup()
 {
   auto& ossia_library = ossia_max::instance();
 
-  // instantiate the ossia.assert class
+  // instantiate the sparck.assert class
   ossia_library.ossia_assert_class = class_new(
-      "ossia.assert", (method)ossia_assert_create, (method)oassert::free,
+      "sparck.assert", (method)sparck_assert_create, (method)oassert::free,
       (long)sizeof(oassert), 0L, A_GIMME, 0);
 
   auto& c = ossia_library.ossia_assert_class;
@@ -34,7 +34,7 @@ extern "C" void ossia_assert_setup()
   class_register(CLASS_BOX, ossia_library.ossia_assert_class);
 }
 
-extern "C" void* ossia_assert_create(t_symbol* s, long argc, t_atom* argv)
+extern "C" void* sparck_assert_create(t_symbol* s, long argc, t_atom* argv)
 {
   auto x = make_ossia<oassert>();
 

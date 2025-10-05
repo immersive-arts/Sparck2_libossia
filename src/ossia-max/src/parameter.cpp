@@ -9,10 +9,10 @@
 
 using namespace ossia::max;
 
-extern "C" void ossia_parameter_setup()
+extern "C" void sparck_parameter_setup()
 {
-  // instantiate the ossia.parameter class
-  auto c = class_new( "ossia.parameter",
+  // instantiate the sparck.parameter class
+  auto c = class_new( "sparck.parameter",
       (method)parameter::create,
       (method)parameter::destroy,
       (long)sizeof(ossia::max::parameter), 0L,

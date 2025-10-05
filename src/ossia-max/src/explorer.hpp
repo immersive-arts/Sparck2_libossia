@@ -50,5 +50,5 @@ struct explorer : object_base, search_filter
 #pragma mark ossia_explorer class declaration
 
 extern "C" {
-void* ossia_explorer_new(t_symbol* s, long argc, t_atom* argv);
+void* sparck_explorer_new(t_symbol* s, long argc, t_atom* argv);
 }

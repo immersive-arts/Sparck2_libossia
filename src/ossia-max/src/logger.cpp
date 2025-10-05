@@ -8,13 +8,13 @@
 
 using namespace ossia::max;
 
-extern "C" void ossia_logger_setup()
+extern "C" void sparck_logger_setup()
 {
   auto& ossia_library = ossia_max::instance();
 
-  // instantiate the ossia.logger class
+  // instantiate the sparck.logger class
   ossia_library.ossia_logger_class = class_new(
-      "ossia.logger", (method)ossia_logger_new, (method)logger::free,
+      "sparck.logger", (method)sparck_logger_new, (method)logger::free,
       (long)sizeof(logger), 0L, A_GIMME, 0);
 
   auto& c = ossia_library.ossia_logger_class;
@@ -41,7 +41,7 @@ extern "C" void ossia_logger_setup()
   class_register(CLASS_BOX, ossia_library.ossia_logger_class);
 }
 
-extern "C" void* ossia_logger_new(t_symbol* s, long argc, t_atom* argv)
+extern "C" void* sparck_logger_new(t_symbol* s, long argc, t_atom* argv)
 {
   critical_enter(0);
   auto x = make_ossia<logger>();

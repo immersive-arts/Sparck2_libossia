@@ -12,13 +12,13 @@ using namespace ossia::max;
 #pragma mark -
 #pragma mark ossia_router class methods
 
-extern "C" void ossia_router_setup()
+extern "C" void sparck_router_setup()
 {
   auto& ossia_library = ossia_max::instance();
 
   // instantiate the ossia.router class
   ossia_library.ossia_router_class = class_new(
-      "ossia.router", (method)ossia_router_new, (method)router::free,
+      "sparck.router", (method)sparck_router_new, (method)router::free,
       (long)sizeof(router), 0L, A_GIMME, 0);
 
   auto& c = ossia_library.ossia_router_class;
@@ -36,7 +36,7 @@ extern "C" void ossia_router_setup()
   class_register(CLASS_BOX, ossia_library.ossia_router_class);
 }
 
-extern "C" void* ossia_router_new(t_symbol* s, long argc, t_atom* argv)
+extern "C" void* sparck_router_new(t_symbol* s, long argc, t_atom* argv)
 {
   auto x = make_ossia<router>(argc, argv);
 

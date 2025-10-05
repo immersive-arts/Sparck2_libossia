@@ -41,5 +41,5 @@ struct router
 #pragma mark ossia_router class declaration
 
 extern "C" {
-  void* ossia_router_new(t_symbol* s, long argc, t_atom* argv);
+  void* sparck_router_new(t_symbol* s, long argc, t_atom* argv);
 }

@@ -49,11 +49,11 @@ static void update_phidgets(void* x)
 #pragma mark -
 #pragma mark ossia_device class methods
 
-extern "C" void ossia_device_setup()
+extern "C" void sparck_device_setup()
 {
-  // instantiate the ossia.client class
+  // instantiate the sparck.device class
   t_class* c = class_new(
-      "ossia.device", (method)device::create, (method)device::destroy,
+      "sparck.device", (method)device::create, (method)device::destroy,
       (short)sizeof(device), 0L, A_GIMME, 0);
 
   device::class_setup(c);

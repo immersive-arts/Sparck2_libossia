@@ -9,11 +9,11 @@ using namespace ossia::max;
 #pragma mark -
 #pragma mark ossia_remote class methods
 
-extern "C" void ossia_view_setup()
+extern "C" void sparck_view_setup()
 {
   // instantiate the ossia.view class
   t_class* c = class_new(
-      "ossia.view", (method)view::create, (method)view::destroy,
+      "sparck.view", (method)view::create, (method)view::destroy,
       (short)sizeof(view), 0L, A_GIMME, 0);
 
   if (c)
@@ -141,7 +141,7 @@ void view::unregister()
   m_matchers.clear();
 
   std::vector<object_base*> children_view = find_children_to_register(
-      &m_object, m_patcher, gensym("ossia.view"));
+      &m_object, m_patcher, gensym("sparck.view"));
 
   for (auto child : children_view)
   {
