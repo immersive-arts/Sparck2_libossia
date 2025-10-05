@@ -166,7 +166,7 @@ void device::destroy(device* x)
 
   critical_enter(0);
 
-  // MINIMAL cleanup to prevent crashes on patch reload while avoiding hangs
+  // ULTRA-MINIMAL cleanup to prevent crashes on patch reload while avoiding hangs
   // Remove from global registry to prevent dangling pointer crashes
   ossia_max::instance().devices.remove_all(x);
 
@@ -177,13 +177,16 @@ void device::destroy(device* x)
   // - x->m_node_selection.clear() (may trigger device operations)
   // - x->m_matchers.clear() (may trigger device operations)  
   // - Phidgets protocol access (calls x->m_device->get_protocol())
-  // - x->disconnect_slots() (may trigger device operations)
   // - on_device_removing(x) (may trigger device operations)
-  // - x->m_device = nullptr (triggers device destructor -> protocol.stop())
+  // - x->m_device = nullptr (triggers device destructor -> protocol.stop() -> thread joins)
   // - x->~device() (destructor may clean up members that trigger device operations)
   // - outlet_delete() (may trigger operations)
 
-  // Let Max MSP and OS handle all other cleanup when process exits
+  // Note: This may leave network resources (OSC ports) uncleaned, but this prevents hangs.
+  // The OS will clean up network resources when the process exits.
+  // For "Address already in use" issues, we rely on the protocol being more robust
+  // or using different port allocation strategies.
+
   critical_exit(0);
 }
 
@@ -203,10 +206,17 @@ void device::expose(device* x, t_symbol*, long argc, t_atom* argv)
     return;
   }
 
+  // Get local copy of device to prevent race with cleanup thread
+  auto device = x->m_device;
+  if (!device)
+  {
+    return;
+  }
+
   if (argc && argv->a_type == A_SYM)
   {
     auto& multiplex = static_cast<ossia::net::multiplex_protocol&>(
-          x->m_device->get_protocol());
+          device->get_protocol());
     const auto protocol = boost::to_lower_copy(std::string(atom_getsym(argv)->s_name));
 
     if (protocol == "minuit")
@@ -320,23 +330,46 @@ void device::expose(device* x, t_symbol*, long argc, t_atom* argv)
       A_SETLONG(a+3, settings.remoteport);
       A_SETLONG(a+4, settings.localport);
 
-      try
+      // Try to create OSC protocol with automatic port fallback for robustness
+      std::unique_ptr<ossia::net::osc_protocol> proto;
+      uint16_t actual_local_port = settings.localport;
+      
+      // Try requested port first, then fall back to nearby ports if in use
+      for (int port_offset = 0; port_offset < 10; port_offset++)
       {
-        auto proto = std::make_unique<ossia::net::osc_protocol>(
-            settings.remoteip, settings.remoteport, settings.localport);
+        actual_local_port = settings.localport + port_offset;
+        try
+        {
+          proto = std::make_unique<ossia::net::osc_protocol>(
+              settings.remoteip, settings.remoteport, actual_local_port);
+          break; // Success!
+        }
+        catch (const std::exception& e)
+        {
+          // Port in use, try next one
+          if (port_offset == 9) // Last attempt failed
+          {
+            connected = false;
+            object_error((t_object*)x, "can't connect, no available ports near %d", settings.localport);
+            object_error((t_object*)x, "libossia error: '%s'", e.what());
+            return;
+          }
+        }
+      }
+
+      if (proto)
+      {
+        if (actual_local_port != settings.localport)
+        {
+          object_post((t_object*)x, "Port %d was in use, using port %d instead", 
+                     settings.localport, actual_local_port);
+        }
 
         A_SETSYM(a+2,  gensym(proto->get_ip().c_str()));
         A_SETLONG(a+3, proto->get_remote_port());
         A_SETLONG(a+4, proto->get_local_port());
 
         multiplex.expose_to(std::move(proto));
-      }
-      catch (const std::exception& e)
-      {
-        connected = false;
-        object_error((t_object*)x, "can't connect, port might be already in use");
-        object_error((t_object*)x, "libossia error: '%s'", e.what());
-        return;
       }
 
       A_SETLONG(a, connected?1:0);
@@ -405,8 +438,15 @@ void device::get_protocols(device* x)
     return;
   }
 
+  // Get local copy of device to prevent race with cleanup thread
+  auto device = x->m_device;
+  if (!device)
+  {
+    return;
+  }
+
   auto& protocols = static_cast<ossia::net::multiplex_protocol&>(
-                        x->m_device->get_protocol()).get_protocols();
+                        device->get_protocol()).get_protocols();
 
   int index = 0;
 
@@ -465,8 +505,15 @@ void device::stop_expose(device* x, int index)
     return;
   }
 
+  // Get local copy of device to prevent race with cleanup thread
+  auto device = x->m_device;
+  if (!device)
+  {
+    return;
+  }
+
   auto& multiplex = static_cast<ossia::net::multiplex_protocol&>(
-      x->m_device->get_protocol());
+      device->get_protocol());
   auto& protos = multiplex.get_protocols();
 
   if ( index < protos.size() )
