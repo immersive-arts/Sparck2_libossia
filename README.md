@@ -1,35 +1,66 @@
-libossia
+libossia for sparck
 ===
 
-libossia is a modern C++, cross-environment distributed object model for creative coding.
+This is a fork of libossia for the sole purpose to create a version of ossia that is working with sparcks implementation of ossia.
 
-It allows to declare the architecture of your creative coding application's functions as a **tree of OSC nodes and parameters**. These nodes/parameters can have attributes, which allow to declare many of their properties, such as their values, types, units, ranges, etc....
+This fork is based on V1.2.4, since all the following official releases of libossia were unable to fix the breaking changes that were introduced and broke the way sparck was using the library.
 
-This OSC tree-based architecture (coined "device" in the OSSIA terminology) can then be exposed over the network under several protocols, some of which allow this architecture, and the properties and values of its nodes, to be fully explored and queried. For now, protocols available in the implemenations are: plain OSC, OSCquery, and Minuit - more are part of libossia and will be made available in the future.
+##### Building libossia for SPARCK on OSX
 
-libossia offers bindings and implementations for several environments: PureData, Max/MSP, Python, C, C++, openframeworks, Unity3D, QML, Faust, SuperCollider.
+After cloning run the following commands from the terminal:
 
-You can find some documentation for the library and its various implementations is at https://ossia.github.io
+```
+cd libossia-folder
+mkdir build-max 
+cd build-max
 
-Please feel free to ask questions on the [forum](http://forum.ossia.io/c/libossia), or to come and chat with us ! [![Gitter](https://badges.gitter.im/ossia/libossia.svg)](https://gitter.im/ossia/libossia?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge)
+cmake ../libossia -DOSSIA_MAX_ONLY=1 \
+        -DCMAKE_INSTALL_PREFIX="$PWD/ossia-install" \
+        -DCMAKE_CXX_STANDARD=17 \
+        -DCMAKE_CXX_STANDARD_REQUIRED=ON \
+        -DCMAKE_CXX_FLAGS="-D_LIBCPP_ENABLE_CXX17_REMOVED_UNARY_BINARY_FUNCTION" \
+        -DCMAKE_OSX_ARCHITECTURES="x86_64;arm64"
 
-More about the general project at: http://ossia.io
+make -j8
+make install -j8
+```
 
-Documentation :
-* [Lib and Implementations](https://ossia.github.io/ossia-docs)
-* [Examples](https://github.com/ossia/libossia/tree/master/examples)
-* [Doxygen](http://ossia.github.io/libossia/html)
-* [Building](https://github.com/ossia/libossia/wiki/Building)
-* [Code style](https://github.com/ossia/libossia/wiki/Code-style-guide)
+Then you should find the ossia-max under `build-max/ossia-install/sparck-max-package` folder. 
 
-Build Status
-============
-* Linux, OS X : [![Build Status](https://travis-ci.org/ossia/libossia.svg)](https://travis-ci.org/ossia/libossia)
-* Windows : [![Build status](https://ci.appveyor.com/api/projects/status/ut3o8p64lib3ie1w?svg=true)](https://ci.appveyor.com/project/JeanMichalCelerier/libossia)
-* Max, Java & Unity3D : [![Azure Pipelines](https://img.shields.io/azure-devops/build/ossia/f914424f-63a4-43f7-b424-67c9dc58ae05/1)](https://dev.azure.com/ossia/libossia/_build?definitionId=1)
-* Coveralls : [![Coverage Status](https://coveralls.io/repos/github/ossia/libossia/badge.svg?branch=master)](https://coveralls.io/github/ossia/libossia?branch=master)
+```
+xattr -rd com.apple.quarantine `~/build-max/ossia-install/sparck-max-package/sparck/externals`
+```
 
-Latest ci builds are available [here](https://github.com/ossia/libossia/releases/tag/latest-ci-build). But please note that those are only for testing purpose.
+### Building the Max implementation on Windows:
+#### Setup
+
+Ensure that you have the latest Visual Studio installed and **up-to-date** (at least 2019).
+
+Max implementation of `libossia` on Windows can be built following these steps. (Note that this assumes you want the Max implementation only. If you are interested in other implementations, please follow the steps at the top of this page.)
+
+Clone the `libossia` repository:
+
+```
+git clone --recursive https://github.com/OSSIA/libossia
+```
+
+#### Optional Max SDK setup
+
+[Max's SDK](https://cycling74.com/downloads/sdk) will be downloaded by CMake at configure time. If you want another version, place it into Max's package folder.
+
+#### Building libossia for Max
+
+Then run the following commands from the terminal:
+```
+mkdir build-max 
+cd build-max
+cmake ../libossia -G"Visual Studio 16 2019" -T host=x64 -DOSSIA_MAX_ONLY=1 -DCMAKE_INSTALL_PREFIX=ossia-install -Wno-dev
+cmake --build . --config Release
+cmake --build . --config Release --target INSTALL
+```
+
+Then you should find the ossia-max package under `build-max/ossia-install/ossia-max-package` folder. 
+Copy the `ossia` folder inside `ossia-install/ossia-max-package` so that it ends up in your Max 8 packages folder (`Documents/Max\ 8/Packages/`)
 
 License
 =======
