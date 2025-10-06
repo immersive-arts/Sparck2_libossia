@@ -48,6 +48,20 @@ Clone the `libossia` repository:
 git clone --recursive https://github.com/OSSIA/libossia
 ```
 
+#### fix old requirement
+
+Edit the file 3rdparty/oscpack/CMakeLists.txt and change the first line from:
+
+```
+cmake_minimum_required(VERSION 2.6)
+```
+
+to
+
+```
+cmake_minimum_required(VERSION 3.5)
+```
+
 #### Optional Max SDK setup
 
 [Max's SDK](https://cycling74.com/downloads/sdk) will be downloaded by CMake at configure time. If you want another version, place it into Max's package folder.
@@ -63,8 +77,8 @@ cmake --build . --config Release
 cmake --build . --config Release --target INSTALL
 ```
 
-Then you should find the ossia-max package under `build-max/ossia-install/ossia-max-package` folder. 
-Copy the `ossia` folder inside `ossia-install/ossia-max-package` so that it ends up in your Max 8 packages folder (`Documents/Max\ 8/Packages/`)
+Then you should find the ossia-max package under `build-max/ossia-install/sparck-max-package` folder. 
+Copy the contents of the `sparck/externals` folder and the `sparck/support` folder into the respective SPARCK2 package folders so that SPARCK2 has access to the externals.
 
 License
 =======
